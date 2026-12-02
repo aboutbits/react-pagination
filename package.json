@@ -45,7 +45,8 @@
     "prepare": "npm run build",
     "preversion": "npm run checks",
     "version": "git add -A src",
-    "postversion": "git push && git push --tags"
+    "postversion": "git push && git push --tags",
+    "test:package": "npm run build && node scripts/smoke.js"
   },
   "devDependencies": {
     "@aboutbits/eslint-config": "^6.2.0",

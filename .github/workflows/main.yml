@@ -43,3 +43,6 @@ jobs:
       - name: Test
         run: npm run test
         shell: bash
+      - name: Test package
+        run: npm run test:package
+        shell: bash
