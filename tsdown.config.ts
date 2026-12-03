@@ -15,6 +15,11 @@ export default defineConfig({
   target: 'es2025',
   dts: true,
   exports: true,
+  deps: {
+    // next and zod are no peer dependencies, but the next-router and zod entries
+    // import them; keep them external so the consumer's own copy is used
+    neverBundle: [/^next(\/|$)/, /^zod(\/|$)/],
+  },
   outputOptions: {
     // next has no "exports" map, so Node's ESM loader needs the real file name
     paths: { 'next/router': 'next/router.js' },

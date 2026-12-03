@@ -34,6 +34,8 @@ The hooks exported from `@aboutbits/react-pagination/*/zod` are more convenient 
 
 `@aboutbits/react-pagination/zod` exports `zodParser`, which turns a zod schema into a `ParseQuery` for use with a custom router.
 
+The package does not declare `next` or `zod` as dependencies. Install them yourself when you use the entry points that need them: `next` (16 or later) for `*/next-router*`, and `zod` (4 or later) for the `*/zod` entry points.
+
 `useQueryAndPagination` merges the functionality of `useQuery` and `usePagination`. Changing the query resets the page, but changing the page does not reset the query.
 
 Some examples follow, but we recommend having a look at the type definitions for more details about the API.
