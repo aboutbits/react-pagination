@@ -23,21 +23,18 @@
     "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
-  "main": "dist",
-  "module": "dist/esm",
+  "type": "module",
   "prettier": "@aboutbits/prettier-config",
   "files": [
     "readme.md",
-    "dist/**/*"
+    "dist"
   ],
   "engines": {
     "npm": ">=11",
-    "node": "^26"
+    "node": ">=26"
   },
   "scripts": {
-    "build": "rimraf dist && npm run build:esm && npm run build:cjs",
-    "build:esm": "tsc -p tsconfig.esm.json",
-    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build": "tsdown",
     "lint": "eslint --cache",
     "lint:fix": "npm run lint -- --fix",
     "test": "vitest run --passWithNoTests",
@@ -48,28 +45,29 @@
     "prepare": "npm run build",
     "preversion": "npm run checks",
     "version": "git add -A src",
-    "postversion": "git push && git push --tags"
+    "postversion": "git push && git push --tags",
+    "test:package": "npm run build && node scripts/smoke.js"
   },
   "devDependencies": {
-    "@aboutbits/eslint-config": "^6.1.0",
+    "@aboutbits/eslint-config": "^6.2.0",
     "@aboutbits/prettier-config": "^2.0.2",
     "@aboutbits/ts-config": "^1.2.1",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@types/jest": "^30.0.0",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "next": "^16.4.6",
     "next-router-mock": "^1.0.5",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rimraf": "^6.1.4",
+    "tsdown": "^0.23.8",
     "typescript": "~6.0.3",
-    "vite": "^8.3.7",
-    "vitest": "^5.1.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
@@ -84,5 +82,14 @@
     "zod": {
       "optional": true
     }
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./in-memory": "./dist/in-memory/index.js",
+    "./in-memory/zod": "./dist/in-memory/zod.js",
+    "./next-router": "./dist/next-router/index.js",
+    "./next-router/zod": "./dist/next-router/zod.js",
+    "./zod": "./dist/zod/index.js",
+    "./package.json": "./package.json"
   }
 }
