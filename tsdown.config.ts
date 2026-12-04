@@ -19,6 +19,8 @@ export default defineConfig({
     // next and zod are no peer dependencies, but the next-router and zod entries
     // import them; keep them external so the consumer's own copy is used
     neverBundle: [/^next(\/|$)/, /^zod(\/|$)/],
+    // fail the build instead of bundling a dependency into dist
+    onlyBundle: [],
   },
   outputOptions: {
     // next has no "exports" map, so Node's ESM loader needs the real file name

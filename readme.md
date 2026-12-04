@@ -21,6 +21,11 @@ Install the package:
 npm install @aboutbits/react-pagination
 ```
 
+`next` and `zod` are not installed with the package, and npm does not check their versions. Install them in your app if you use an entry point that needs them:
+
+- `next` 16 or later for `@aboutbits/react-pagination/next-router` and `@aboutbits/react-pagination/next-router/zod`
+- `zod` 4 or later for `@aboutbits/react-pagination/zod`, `@aboutbits/react-pagination/in-memory/zod` and `@aboutbits/react-pagination/next-router/zod`
+
 There are a variety of entry points from which to import the hooks `useQuery`, `usePagination` and `useQueryAndPagination`:
 
 - For the [Next.js](https://nextjs.org/) router:
@@ -33,8 +38,6 @@ There are a variety of entry points from which to import the hooks `useQuery`, `
 The hooks exported from `@aboutbits/react-pagination/*/zod` are more convenient when using [zod](https://github.com/colinhacks/zod) for the validation of the query.
 
 `@aboutbits/react-pagination/zod` exports `zodParser`, which turns a zod schema into a `ParseQuery` for use with a custom router.
-
-The package does not declare `next` or `zod` as dependencies. Install them yourself when you use the entry points that need them: `next` (16 or later) for `*/next-router*`, and `zod` (4 or later) for the `*/zod` entry points.
 
 `useQueryAndPagination` merges the functionality of `useQuery` and `usePagination`. Changing the query resets the page, but changing the page does not reset the query.
 
