@@ -21,6 +21,11 @@ Install the package:
 npm install @aboutbits/react-pagination
 ```
 
+`next` and `zod` are not installed with the package, and npm does not check their versions. Install them in your app if you use an entry point that needs them:
+
+- `next` 16 or later for `@aboutbits/react-pagination/next-router` and `@aboutbits/react-pagination/next-router/zod`
+- `zod` 4 or later for `@aboutbits/react-pagination/zod`, `@aboutbits/react-pagination/in-memory/zod` and `@aboutbits/react-pagination/next-router/zod`
+
 There are a variety of entry points from which to import the hooks `useQuery`, `usePagination` and `useQueryAndPagination`:
 
 - For the [Next.js](https://nextjs.org/) router:
